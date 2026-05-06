@@ -1,0 +1,16 @@
+stages:
+  - test
+
+variables:
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle-cache"
+
+build:
+  image: eclipse-temurin:17-jdk
+  stage: test
+  script:
+    - chmod +x gradlew
+    - ./gradlew clean build --no-daemon
+  cache:
+    key: gradle
+    paths:
+      - .gradle-cache/

@@ -1,0 +1,28 @@
+# Gradle
+.gradle/
+build/
+**/build/
+.claude
+# Gradle local config
+local.properties
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+
+# IDE build output
+bin/
+out/

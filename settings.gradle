@@ -1,0 +1,18 @@
+pluginManagement {
+  repositories {
+    def nexusUsername = System.getenv("NEXUS_USER") ?: System.getenv("NEXUS_USERNAME")
+    def nexusPassword = System.getenv("NEXUS_PASS") ?: System.getenv("NEXUS_PASSWORD")
+    def nexusUrl = System.getenv("NEXUS_URL")
+    if (nexusUrl) {
+      maven {
+        url = uri(nexusUrl)
+        credentials {
+          username = nexusUsername
+          password = nexusPassword
+        }
+      }
+    }
+    gradlePluginPortal()
+  }
+}
+rootProject.name = "secure-build-gradle-plugin"

@@ -1,0 +1,16 @@
+plugins {
+  id "java-library"
+}
+
+group = "io.github.niki1337.securebuild.examples"
+version = "0.1.0"
+
+java {
+  toolchain {
+    languageVersion = JavaLanguageVersion.of(17)
+  }
+}
+
+dependencies {
+  implementation project(":api")
+}

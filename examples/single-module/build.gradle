@@ -1,0 +1,20 @@
+plugins {
+  id "java"
+  id "io.github.niki1337.securebuild.gradle-java"
+}
+
+group = "io.github.niki1337.securebuild.examples"
+version = "0.1.0"
+
+java {
+  toolchain {
+    languageVersion = JavaLanguageVersion.of(17)
+  }
+}
+
+securityConventions {
+  serviceName = "secure-build-gradle-single-module-example"
+  sonarProjectKey = "secure-build-gradle-single-module-example"
+  sonarProjectName = "Secure Build Gradle Single Module Example"
+  baselineBranch = "main"
+}

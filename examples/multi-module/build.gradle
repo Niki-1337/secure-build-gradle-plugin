@@ -1,0 +1,14 @@
+plugins {
+  id "io.github.niki1337.securebuild.gradle-java"
+}
+
+group = "io.github.niki1337.securebuild.examples"
+version = "0.1.0"
+
+securityConventions {
+  serviceName = "secure-build-gradle-multi-module-example"
+  sonarProjectKey = "secure-build-gradle-multi-module-example"
+  sonarProjectName = "Secure Build Gradle Multi Module Example"
+  baselineBranch = "main"
+  includedModules = ["api", "service"]
+}

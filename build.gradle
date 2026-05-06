@@ -1,0 +1,72 @@
+plugins {
+  id 'groovy'
+  id 'java-gradle-plugin'
+  id 'maven-publish'
+}
+
+group = "io.github.niki1337.securebuild"
+version = System.getenv("CI_COMMIT_TAG") ?: "0.1.0"
+description = "Gradle convention plugin for Java security analysis workflows"
+
+def nexusUsername = { -> System.getenv("NEXUS_USER") ?: System.getenv("NEXUS_USERNAME") }
+def nexusPassword = { -> System.getenv("NEXUS_PASS") ?: System.getenv("NEXUS_PASSWORD") }
+
+repositories {
+  def nexusMavenUrl = System.getenv("NEXUS_MAVEN_PUBLIC_URL")
+  if (nexusMavenUrl) {
+    maven {
+      url = uri(nexusMavenUrl)
+      credentials {
+        username = nexusUsername()
+        password = nexusPassword()
+      }
+      allowInsecureProtocol = nexusMavenUrl.startsWith("http://")
+    }
+  }
+  gradlePluginPortal()
+  mavenCentral()
+}
+
+dependencies {
+  implementation localGroovy()
+
+  // Plugins configured by this convention plugin.
+  implementation "org.sonarsource.scanner.gradle:sonarqube-gradle-plugin:7.2.0.6526"
+  implementation "org.owasp:dependency-check-gradle:12.1.9"
+  implementation "org.cyclonedx:cyclonedx-gradle-plugin:3.1.0"
+}
+
+java {
+  sourceCompatibility = JavaVersion.VERSION_17
+  targetCompatibility = JavaVersion.VERSION_17
+}
+
+gradlePlugin {
+  plugins {
+    secureJava {
+      id = "io.github.niki1337.securebuild.gradle-java"
+      implementationClass = "io.github.niki1337.securebuild.gradle.SecureJavaPlugin"
+    }
+  }
+}
+
+tasks.matching { it.name.toLowerCase().startsWith("cyclonedx") }.configureEach {
+  enabled = false
+}
+
+publishing {
+  repositories {
+    def nexusPublishUrl = System.getenv("NEXUS_URL")
+    if (nexusPublishUrl) {
+      maven {
+        name = "nexus"
+        url = uri(nexusPublishUrl)
+        allowInsecureProtocol = nexusPublishUrl.startsWith("http://")
+        credentials {
+          username = nexusUsername()
+          password = nexusPassword()
+        }
+      }
+    }
+  }
+}
